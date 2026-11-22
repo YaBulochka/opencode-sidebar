@@ -6,24 +6,11 @@ No dependencies, no build step. OpenCode compiles the TSX plugins itself.
 
 ## Preview
 
-```
-System
-CPU  ██░░░░ 24% · 61°C
-RAM  ███░░░ 11/31G · 0.03/15G
-GPU  ██░░░░ 8% · 56°C · 0.43/8.0G
-GPU  ░░░░░░ 0% · 51°C · 0.01/15G
-PWR  63W · 25W · 0.1W
-NET  ↓1.2K · ↑340B
+![OpenCode sidebar with the Limits, System, Agents and Shells sections](screenshots/sidebar.png)
 
-▼ Agents · 2
-▶ explore  raytracing      4:12
-✓ general  sidebar work   12K
+The `│` separators between tabs and the frames around sidebar titles come from the `chrome` plugin.
 
-Shells · 1
-▶ cargo test              2:41
-```
-
-The second `GPU` row is an integrated GPU. It appears only while the APU is not in runtime suspend, so a dGPU-only machine shows a single row.
+The second `GPU` row is an integrated GPU. It appears only while the APU is not in runtime suspend, so a dGPU-only machine shows a single row. In `PWR` the third number is the iGPU package power.
 
 ## Plugins
 

@@ -1,0 +1,22 @@
+{
+  "name": "opencode-sidebar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sidebar plugins for the OpenCode TUI: system monitor, usage limits, frames, agent and shell panels",
+  "keywords": [
+    "opencode",
+    "plugin",
+    "tui",
+    "sidebar",
+    "system-monitor"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YaBulochka/opencode-sidebar.git"
+  },
+  "homepage": "https://github.com/YaBulochka/opencode-sidebar#readme",
+  "files": [
+    "plugins"
+  ]
+}

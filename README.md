@@ -51,10 +51,10 @@ cp -r opencode-sidebar/plugins/* ~/.config/opencode/plugins/
 
 Restart OpenCode. Plugins are loaded when the TUI client starts.
 
-For development, symlink instead of copying:
+For development, symlink instead of copying (remove an existing copy first):
 
 ```sh
-ln -s "$PWD/opencode-sidebar/plugins/panel" ~/.config/opencode/plugins/panel
+ln -s "$(pwd)/opencode-sidebar/plugins/panel" ~/.config/opencode/plugins/panel
 ```
 
 ## Configuration

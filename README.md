@@ -61,7 +61,7 @@ The Cache block is disabled by default: it reports hit rate, cache reads/writes,
 
 ## How the numbers are read
 
-- **CPU** — `cpu` line in `/proc/stat` between samples, temperature from `k10temp`.
+- **CPU** — `cpu` line in `/proc/stat` between samples, temperature from `k10temp`, frequency averaged over `cpufreq` policies (`scaling_cur_freq`, falling back to `/proc/cpuinfo`).
 - **RAM / swap** — `MemTotal`, `MemAvailable`, `SwapTotal`, `SwapFree`.
 - **GPU / iGPU** — one DRM card per GPU from `/sys/class/drm`, matched to its own `hwmon` by PCI device so two `amdgpu` sensors never get mixed up. The integrated GPU is detected by the missing `mem_info_vram_vendor`: APUs borrow system RAM, so their memory is reported through GTT instead of VRAM.
 - **PWR** — package energy from RAPL (`/sys/class/powercap`) for the CPU, `power1_average` (or `power1_input`) for the GPUs.

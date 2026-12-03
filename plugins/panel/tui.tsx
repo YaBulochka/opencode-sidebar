@@ -48,6 +48,7 @@ function shorten(text: string, width: number) {
 type SystemSnapshot = {
   cpu?: number
   cpuTemp?: number
+  cpuGHz?: number
   cpuPower?: number
   ramUsed?: number
   ramTotal?: number
@@ -232,6 +233,26 @@ function readCpu() {
   }
 }
 
+function readFrequency() {
+  try {
+    const policies = readdirSync("/sys/devices/system/cpu/cpufreq").filter((entry) => /^policy\d+$/.test(entry))
+    let sum = 0
+    let count = 0
+    for (const entry of policies) {
+      const value = readNumber(`/sys/devices/system/cpu/cpufreq/${entry}/scaling_cur_freq`)
+      if (value === undefined) continue
+      sum += value
+      count++
+    }
+    if (count > 0) return sum / count / 1e6
+  } catch {}
+  try {
+    const values = [...readFileSync("/proc/cpuinfo", "utf8").matchAll(/^cpu MHz\s*:\s*([\d.]+)/gm)].map((match) => Number(match[1]))
+    if (values.length > 0) return values.reduce((sum, value) => sum + value, 0) / values.length / 1000
+  } catch {}
+  return
+}
+
 function readMemory() {
   try {
     const text = readFileSync("/proc/meminfo", "utf8")
@@ -278,6 +299,9 @@ function describe(next: RawSample, previous: RawSample | undefined): SystemSnaps
   const cpuDir = hwmon("k10temp")
   const cpuTemp = cpuDir ? readNumber(`${cpuDir}/temp1_input`) : undefined
   if (cpuTemp !== undefined) snapshot.cpuTemp = cpuTemp / 1000
+
+  const cpuGHz = readFrequency()
+  if (cpuGHz !== undefined) snapshot.cpuGHz = cpuGHz
 
   const cards = drmCards()
   const main = cards.find((card) => !card.integrated) ?? [...cards].sort((a, b) => (b.vramTotal ?? 0) - (a.vramTotal ?? 0))[0]
@@ -410,7 +434,8 @@ function System(props: { context: any }) {
     const value = snapshot()
     const percent = value.cpu === undefined ? "--" : `${Math.round(value.cpu)}%`
     const temp = value.cpuTemp === undefined ? "" : ` · ${Math.round(value.cpuTemp)}°C`
-    return { bar: gauge(value.cpu), text: ` ${percent}${temp}` }
+    const ghz = value.cpuGHz === undefined ? "" : ` · ${value.cpuGHz.toFixed(1)}GHz`
+    return { bar: gauge(value.cpu), text: ` ${percent}${temp}${ghz}` }
   })
 
   const ramLine = createMemo(() => {
